@@ -1,0 +1,39 @@
+desc: "يضم كنزاً من الآثار السومرية، البابلية، والآشورية التي تروي تاريخ وادي الرافدين.",
+                coords: [31.0375, 46.2642]
+            },
+            {
+                name: "سوق الناصرية الكبير (المسقوف)",
+                desc: "سوق تراثي قديم في مركز المدينة، يمثل قلب الحركة التجارية والتراثية للناصرية.",
+                coords: [31.0478, 46.2555]
+            },
+            {
+                name: "أهوار الجبايش",
+                desc: "طبيعة ساحرة ومسطحات مائية فريدة مدرجة على لائحة التراث العالمي لليونسكو (تقع شرق المحافظة).",
+                coords: [30.9458, 46.9936]
+            }
+        ];
+
+        var container = document.getElementById('places-container');
+
+        // 4. عرض المعالم على الخريطة وفي القائمة الجانبية
+        locations.forEach(function(place) {
+            // إضافة علامة (Marker) على الخريطة
+            var marker = L.marker(place.coords).addTo(map);
+            marker.bindPopup(<b>${place.name}</b><br>${place.desc});
+
+            // إنشاء عنصر في القائمة الجانبية
+            var item = document.createElement('div');
+            item.className = 'place-item';
+            item.innerHTML = <h3>${place.name}</h3><p>${place.desc}</p>;
+            
+            // عند الضغط على المعلم في القائمة: تذهب الخريطة إليه وتفتح النافذة
+            item.onclick = function() {
+                map.setView(place.coords, 14, { animate: true, duration: 1.5 });
+                marker.openPopup();
+            };
+            
+            container.appendChild(item);
+        });
+    </script>
+</body>
+</html>
